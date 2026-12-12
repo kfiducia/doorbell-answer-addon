@@ -1,0 +1,89 @@
+# Labels and help text shown on the add-on's Configuration tab (Home Assistant reads this file).
+configuration:
+  protect_host:
+    name: UniFi console address
+    description: >-
+      Where your UniFi Protect runs (UDM, UNVR, Cloud Key…), e.g. https://192.168.1.1. The add-on reads the
+      doorbell's video and ring events from it.
+  protect_api_key:
+    name: Protect API key
+    description: >-
+      Create it as a Protect admin: Protect › Settings › Control Plane › Integrations › Create API key. Lets the
+      add-on see rings, stream the video, show quick replies on the doorbell's screen and carry your voice.
+  access_key:
+    name: Access key
+    description: >-
+      The household password between phones and this add-on. Leave blank and one is generated and kept for you;
+      phones get it automatically from the Doorbell page, so nobody types it. If you set your own, use 32+ random
+      letters/digits. Changing it disconnects every phone until it's set up again.
+  doorbell_id:
+    name: Doorbell (Protect camera id)
+    description: >-
+      Leave blank to use your doorbell automatically. Only needed if Protect has more than one doorbell; the
+      add-on's log lists the ids it found.
+  push_relay_url:
+    name: Push relay address
+    description: >-
+      The service that makes your phone ring like a call (it holds the Apple push key so your Home Assistant
+      doesn't). Leave the default unless you run your own relay.
+  push_relay_key:
+    name: Household push key
+    description: >-
+      Your household's key for the push relay, from whoever runs it. It can only ring phones set up with this
+      add-on, within a daily limit. Without it, rings are only written to the log.
+  advertise_host:
+    name: Home network address (optional)
+    description: >-
+      The address phones use to reach this add-on directly while they're on your home Wi-Fi. Leave blank to use
+      this Home Assistant's own LAN address. Away from home phones use Home Assistant's internet address instead
+      (Settings › System › Network, or Nabu Casa), so you rarely need this.
+  door_actions:
+    name: Door buttons (no longer used)
+    description: >-
+      Door buttons are managed on the Doorbell page (sidebar), where you pick from Home Assistant's locks, garage
+      doors and gates. Anything that was here is moved there automatically (once) and this setting is cleared.
+  ha_ring_source:
+    name: Use Home Assistant's doorbell sensor (faster rings)
+    description: >-
+      On: rings also come from Home Assistant's UniFi Protect doorbell sensor, which usually fires about a second
+      before Protect's own events (each press still rings once). Off: Protect's events only.
+  ha_ring_entity:
+    name: Doorbell sensor
+    description: >-
+      The sensor used when the switch above is on (binary_sensor.…_doorbell). Filled in automatically with the one
+      found; clear it to look again, or pick another. The Doorbell page shows under "Ring sources" whether it's
+      working and how much sooner it rings.
+  doorbell_name:
+    name: Doorbell name (optional)
+    description: >-
+      What phones call this doorbell when they're set up from the Doorbell page (on the call screen and in the
+      doorbell menu), e.g. "Front door" or "Lake house". Leave blank to use Home Assistant's name for this home
+      (Settings › System › General). Phones set up earlier keep their name until set up again; anyone can rename it
+      on their own phone.
+  datadog_api_key:
+    name: Datadog API key (optional)
+    description: >-
+      Send this doorbell's rings, call timings and door actions to the Datadog account this key belongs to (Logs),
+      to see how fast rings and video are over time. Use your own key, or one the app's developer gave you so they
+      can help diagnose slow or missed rings. Leave blank to send nothing. No names or addresses are sent; events
+      are tagged with an anonymous doorbell id.
+  datadog_site:
+    name: Datadog site
+    description: Your Datadog region's site, e.g. datadoghq.com (US1), us5.datadoghq.com, datadoghq.eu.
+  reply_seconds:
+    name: Quick reply time on the doorbell screen
+    description: >-
+      Seconds a quick reply ("Be right there") stays on the doorbell's screen before your usual message comes back.
+  relay_port:
+    name: Video port
+    description: Port for the video connection setup on your home network. Change only if 1984 is already in use.
+  webrtc_port:
+    name: Video stream port (UDP/TCP)
+    description: >-
+      Port the live video itself flows through. Change only if 8555 is already in use. Forwarding it on your router
+      is optional (video otherwise goes through Cloudflare's relay when you're away).
+  bridge_port:
+    name: App connection port
+    description: >-
+      Port phones use for ring registration, quick replies and door buttons on your home network. Change only if
+      8765 is already in use.

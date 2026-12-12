@@ -1,0 +1,72 @@
+# Generated from the Doorbell Answer source by scripts/release/store-files.sh; edit it there, not here.
+name: Doorbell Answer
+# Raise with every add-on change, with a CHANGELOG.md entry: Home Assistant offers Update when it changes.
+version: "0.1.12"
+image: "ghcr.io/kfiducia/{arch}-addon-doorbell-answer"   # prebuilt per arch; Home Assistant pulls <image>:<version>
+slug: doorbell_answer
+description: Answer your UniFi Protect doorbell fast from the Doorbell iPhone app (relay + ring bridge)
+url: https://github.com/kfiducia/doorbell-answer-addon
+arch:
+  - amd64
+  - aarch64
+init: false          # the base image runs s6-overlay as PID 1
+startup: services
+boot: auto
+# Host network: WebRTC needs the host's real address in its candidates, and the phone reaches the
+# relay/bridge at the HA host's LAN address at home (away, through Home Assistant's own address).
+host_network: true
+# The "Set up a phone" page in HA's sidebar (behind HA's login, admin-only): one tap configures the app.
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:doorbell-video
+panel_title: Doorbell
+panel_admin: true   # the page contains the access key
+# Read this host's LAN address from the Supervisor, so the setup link points the phone at the right place.
+hassio_api: true
+# Door actions ("Front door", "Garage") run through Home Assistant's API, so phones never hold an HA token.
+homeassistant_api: true
+# Installs the small Doorbell Answer integration into HA (custom_components), which lets the app use HA's own
+# https address, and announces itself so HA sets it up automatically.
+map:
+  - type: homeassistant_config
+    read_only: false
+discovery:
+  - doorbell_answer
+options:
+  protect_host: ""
+  protect_api_key: ""
+  access_key: ""
+  doorbell_id: ""
+  doorbell_name: ""
+  push_relay_url: "https://doorbell-push-relay.kfiducia.workers.dev"
+  push_relay_key: ""
+  advertise_host: ""
+  door_actions: []
+  ha_ring_source: true
+  ha_ring_entity: ""
+  datadog_api_key: ""
+  datadog_site: "datadoghq.com"
+  reply_seconds: 60
+  relay_port: 1984
+  webrtc_port: 8555
+  bridge_port: 8765
+schema:
+  protect_host: url                 # e.g. https://192.168.1.1
+  protect_api_key: password         # Protect -> Settings -> Control Plane -> Integrations
+  access_key: password?             # blank = generate one (phones get it from the setup page); else 32+ random chars
+  doorbell_id: str?                 # blank = auto-detect (the one doorbell camera)
+  doorbell_name: str?               # name phones get at setup; blank = Home Assistant's home name
+  push_relay_url: url               # the push relay (holds the Apple key; you never do)
+  push_relay_key: password?         # household key from the relay's owner; blank = rings only logged
+  advertise_host: str?              # address phones use to reach this HA; blank = HA's primary LAN address
+  door_actions:                     # no longer used (0.1.7+): moved to the Doorbell page once, then emptied
+    - name: str                     # "Front door"
+      entity: match(^(lock|cover|switch|button)\.[a-z0-9_]+$)   # lock.front_door_lock, cover.garage_door
+  ha_ring_source: bool?             # Home Assistant's doorbell sensor as a second, faster ring source (default on)
+  ha_ring_entity: match(^(binary_sensor\.[a-z0-9_]+)?$)?   # blank = find it (then written here)
+  datadog_api_key: password?        # optional: send ring / call / door events to your Datadog Logs
+  datadog_site: match(^(datadoghq\.com|us3\.datadoghq\.com|us5\.datadoghq\.com|datadoghq\.eu|ap1\.datadoghq\.com|ap2\.datadoghq\.com|ddog-gov\.com)$)?
+  reply_seconds: int(5,600)
+  relay_port: port
+  webrtc_port: port
+  bridge_port: port
