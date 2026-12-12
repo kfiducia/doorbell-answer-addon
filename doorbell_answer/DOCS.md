@@ -1,52 +1,55 @@
 # Doorbell Answer add-on
 
-This add-on runs the two server pieces of Doorbell Answer on your Home Assistant box:
+Answer your UniFi Protect doorbell from the **Doorbell** iPhone app: your phone rings like a call, the video is already on when you answer, and you can talk, show a quick reply on the doorbell's screen, and open doors.
 
-- **Relay (go2rtc).** It keeps your doorbell's video streams open, so the app's video starts in under a second. It also carries your voice from the app to the doorbell.
-- **Ring bridge.** When someone presses the doorbell, it rings the app like a phone call. It also shows quick replies ("Be right there!") on the doorbell's screen, then puts your usual message back.
+This add-on is the part that runs on your Home Assistant:
 
-## Install
+- **Relay (go2rtc).** Keeps the doorbell's video open, so it starts in under a second, and carries your voice to the doorbell.
+- **Ring bridge.** Rings the app when someone presses the doorbell, and shows quick replies ("Be right there!") on the doorbell's screen before putting your usual message back.
 
-1. In Home Assistant, go to **Settings → Add-ons → Add-on store**. Under ⋮, choose **Repositories** and add `https://github.com/kfiducia/doorbell-answer-addon`.
-2. Install **Doorbell Answer** (amd64 and aarch64 machines). Later versions show up as **Update**, like any other add-on; what changed is in the changelog.
-3. Fill in the options below, turn on **Show in sidebar**, and start the add-on. Turn on **Watchdog** so Home Assistant restarts it if it ever stops. At start it waits up to about 5 minutes for the UniFi console, for example after a power cut.
+## Setup
 
-## Options
+1. **Install.** In Home Assistant, go to **Settings → Add-ons → Add-on store**. Under ⋮, choose **Repositories** and add `https://github.com/kfiducia/doorbell-answer-addon`, then install **Doorbell Answer** (amd64 and aarch64 machines). Later versions show up as **Update**, like any other add-on; what changed is in the changelog.
+2. **Fill in three settings** on the **Configuration** tab: your **UniFi console address** and a **UniFi Protect API key** (both required), and the **Household push key** from whoever runs the push relay (without it the add-on runs, but phones don't ring). Everything else has a working default.
+3. **Start it**, with **Show in sidebar** and **Watchdog** on (Watchdog restarts it if it ever stops). At start it waits up to about 5 minutes for the UniFi console (e.g. after a power cut).
+4. **Restart Home Assistant once.** The add-on installs a small *Doorbell Answer* integration so phones can reach it through Home Assistant's own address; the **Doorbell** page in the sidebar has a button for this.
+5. **Set up each phone.** In the Doorbell app, find your Home Assistant (or type its address), sign in, and tap **Set up Doorbell on this iPhone**. Door buttons are added on the same **Doorbell** page.
 
-| Option | |
-|---|---|
-| `protect_host` | your UniFi console, e.g. `https://192.168.1.1` |
-| `protect_api_key` | Protect → Settings → Control Plane → Integrations → *Create API key* |
-| `access_key` | leave blank and the add-on generates one (phones get it from the setup page, nobody types it); or 32+ random letters, digits or `._~+-`. It guards the doorbell video, mic and screen. Once the Doorbell Answer integration is loaded, phones reach the add-on through your Home Assistant address (https when HA is), so the key is reachable wherever HA is: repeated wrong keys from one address are locked out for 5 minutes. Door buttons additionally need each phone's own signed permission. |
-| `doorbell_id` | leave blank to pick your doorbell automatically. Set it if you have more than one. |
-| `push_relay_url` | the push relay that rings your phone. Leave the default unless you run your own relay. |
-| `push_relay_key` | your household key, from whoever runs the relay. It can only ring phones registered with it, within a daily limit. Without a key, rings are only logged. |
-| `door_actions` | **no longer used** (0.1.7+): door buttons are managed on the **Doorbell page** (sidebar), picked from Home Assistant's locks, garage doors and gates; anything that was here is moved there once. Every set-up phone gets all door buttons, sees their state and can **open** (Face ID on the phone) and **lock / close** (no Face ID). Closing a garage remotely relies on its safety sensors, as it does from Home Assistant. |
-| `ha_ring_source` | on (default): Home Assistant's UniFi Protect doorbell sensor is a second, usually faster ring source. |
-| `ha_ring_entity` | the sensor; left blank, the add-on finds it (when there's exactly one) and writes it here. The Doorbell page shows under **Ring sources** whether it's in use and how much sooner it rings. |
-| `phone_keys_only` | off (default): the shared access key still opens video and talk. On: video, talk, quick replies and rings need each phone's own setup too, so **Revoke** on the Doorbell page cuts a phone off (a call it already has open ends when it's hung up). Switch it on the Doorbell page (**Each phone's own setup**), which lists which phones are ready first; it restarts the add-on (about 10 seconds without rings). |
+## Settings
 
-The add-on installs a small **Doorbell Answer** integration into Home Assistant (`custom_components/doorbell_answer`) that forwards only the app's endpoints to the add-on. Restart Home Assistant once after the first install (the Doorbell page has a button). Note this means the add-on writes code that Home Assistant runs.
+The Configuration tab lists what everyone needs first. Fields starting **Advanced:** are right as they are for almost everyone.
 
-**No Apple key goes on your Home Assistant.** The push relay is the only place the app's Apple push key lives. Your add-on only holds a household key, and the relay's owner can revoke it at any time.
+| Setting | Key | Left blank / default |
+|---|---|---|
+| UniFi console address | `protect_host` | **required**, e.g. `https://192.168.1.1` |
+| UniFi Protect API key | `protect_api_key` | **required**: Protect → Settings → Control Plane → Integrations → *Create API key* |
+| Household push key | `push_relay_key` | nothing rings; presses are only logged. The key can only ring phones set up with this add-on, within a daily limit. |
+| Doorbell name | `doorbell_name` | your Home Assistant's home name. Phones pick up a new name the next time they're set up; anyone can rename it on their own phone. |
+| Faster rings from Home Assistant | `ha_ring_source` | on: Home Assistant's UniFi Protect doorbell sensor is a second, usually faster ring source (each press still rings once). |
+| Doorbell sensor | `ha_ring_entity` | found automatically (when there's exactly one) and written here. The Doorbell page shows under **Ring sources** whether it's working and how much sooner it rings. |
+| Quick reply time (seconds) | `reply_seconds` | 60 (5–600) |
+| Advanced: access key | `access_key` | generated and kept for you; phones get it from the Doorbell page. If you set your own: 32+ random letters, digits or `._~+-`. It guards the doorbell's video, mic and screen and is reachable wherever Home Assistant is, so repeated wrong keys from one address are locked out for 5 minutes. Door buttons also need each phone's own signed permission. |
+| Advanced: which doorbell | `doorbell_id` | your doorbell, when Protect has exactly one; otherwise the log lists the ids to choose from. |
+| Advanced: home network address | `advertise_host` | this Home Assistant's own LAN address. |
+| Advanced: push relay address | `push_relay_url` | the standard relay, `https://doorbell-push-relay.kfiducia.workers.dev` |
+| Advanced: only each phone's own setup | `phone_keys_only` | off: the shared access key still opens video and talk. On: video, talk, quick replies and rings need each phone's own setup, so **Revoke** cuts a phone off. Switch it on the Doorbell page (**Each phone's own setup**, Status tab), which first shows which phones are ready; it restarts the add-on (about 10 seconds without rings). |
+| Advanced: Datadog API key | `datadog_api_key` | nothing is sent. With a key, ring, call-speed and door events (no names or addresses, an anonymous doorbell id) go to that account's Datadog Logs. |
+| Advanced: Datadog region | `datadog_site` | `datadoghq.com` |
+| Advanced: video port | `relay_port` | 1984 |
+| Advanced: video stream port | `webrtc_port` | 8555 (UDP and TCP). Forwarding it on your router is optional; otherwise away-from-home video goes through Cloudflare's relay. |
+| Advanced: app port | `bridge_port` | 8765 |
+| Retired: door buttons | `door_actions` | **no longer used** (0.1.7+). Door buttons live on the **Doorbell** page, picked from Home Assistant's locks, garage doors and gates; anything that was here was moved there once. Every set-up phone gets every door button, sees its state, can **open** (Face ID on the phone) and **lock / close** (no Face ID). Closing a garage remotely relies on its safety sensors, as it does from Home Assistant. |
 
-## At home vs away
+## Good to know
 
-On Wi-Fi, the app asks this add-on's home address to prove (with a fresh challenge) that it holds this household's access key; only then does it connect directly at home, over plain http on your LAN. Anywhere else, including another house's Wi-Fi or cellular, it uses Home Assistant's internet address (https). A phone with several doorbells checks each one separately. Phones also pick up the add-on's current addresses (for example after you turn on Nabu Casa), but only over https or right after that home-network proof. Treat your home network as trusted: a compromised device on it could watch the direct connection.
+**The integration.** The add-on installs `custom_components/doorbell_answer` into Home Assistant, which forwards only the app's endpoints to the add-on. This means the add-on writes code that Home Assistant runs.
 
-## Setting up a phone
+**No Apple key on your Home Assistant.** The push relay (`push-relay/` in the repo) is the only place the app's Apple push key lives. Your add-on only holds a household key, which the relay's owner can revoke at any time.
 
-In the **Doorbell** app, the first screen finds your Home Assistant on the home network, or you type its address. Tap **Continue**, sign in to Home Assistant, and tap **Set up Doorbell on this iPhone** on the add-on's page. The relay, the bridge and the access key are filled in for you, and the app asks before saving. You can also open the add-on's sidebar page (**Doorbell**) in the Home Assistant app and tap the same button, or scan its QR code from another phone. The page is admin-only and only answers through Home Assistant.
+**At home vs away.** On Wi-Fi, the app asks this add-on's home address to prove (with a fresh challenge) that it holds this household's access key; only then does it connect directly, over plain http on your LAN (relay `:1984`, bridge `:8765`, video `:8555`). Anywhere else, including another house's Wi-Fi or cellular, it uses Home Assistant's internet address (https, or Nabu Casa). A phone with several doorbells checks each one separately. Phones also pick up the add-on's current addresses (for example after you turn on Nabu Casa), but only over https or right after that home-network proof. Treat your home network as trusted: a compromised device on it could watch the direct connection.
 
-**Removing a phone:** **Revoke** under *Phones set up* removes its door buttons and stops its rings. With **Each phone's own setup** on, it also loses video, talk and quick replies; with it off, a revoked phone still has the shared access key, so it keeps video and talk.
+**Removing a phone.** **Revoke** on the phone's row under *Phones* removes its door buttons and stops its rings. With **Each phone's own setup** on (the Status tab), it also loses video, talk and quick replies; with it off, a revoked phone still has the shared access key, so it keeps video and talk.
 
-## Reaching it from your phone
+**Developers.** `ha-addon/install-local.sh <ssh-host>` from a checkout of the source repo installs the add-on as a local add-on instead (built on the box).
 
-The app connects to your Home Assistant's home-network address: relay on `:1984`, bridge on `:8765`, WebRTC on `:8555`.
-- **At home:** this works on your Wi-Fi.
-- **Away:** you need **Tailscale**, with a node advertising your home subnet as a *subnet router*. Tailscale must be on in the phone.
-
-In the app's Settings, enter:
-- relay `http://<HA address>:1984`
-- bridge `http://<HA address>:8765`
-- your access key
+**Setting up a phone without the app's search.** Open the **Doorbell** page in the Home Assistant app and tap **Set up Doorbell on this iPhone**, or scan its QR code from another phone. The page is admin-only and only answers through Home Assistant.

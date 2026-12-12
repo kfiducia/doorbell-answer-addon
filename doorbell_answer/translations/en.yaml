@@ -1,96 +1,92 @@
-# Labels and help text shown on the add-on's Configuration tab (Home Assistant reads this file).
+# Labels and help text shown on the add-on's Configuration tab (Home Assistant reads this file). The tab shows the
+# fields in config.yaml's schema order; it can't group them, so the ones most people never touch start
+# "Advanced:". Keep each help text to one or two plain sentences and say what happens when it's left blank.
 configuration:
   protect_host:
     name: UniFi console address
     description: >-
-      Where your UniFi Protect runs (UDM, UNVR, Cloud Key…), e.g. https://192.168.1.1. The add-on reads the
-      doorbell's video and ring events from it.
+      The address of the box that runs UniFi Protect (UDM, UNVR, Cloud Key…), e.g. https://192.168.1.1.
   protect_api_key:
-    name: Protect API key
+    name: UniFi Protect API key
     description: >-
-      Create it as a Protect admin: Protect › Settings › Control Plane › Integrations › Create API key. Lets the
-      add-on see rings, stream the video, show quick replies on the doorbell's screen and carry your voice.
-  access_key:
-    name: Access key
-    description: >-
-      The household password between phones and this add-on. Leave blank and one is generated and kept for you;
-      phones get it automatically from the Doorbell page, so nobody types it. If you set your own, use 32+ random
-      letters/digits. Changing it disconnects every phone until it's set up again.
-  doorbell_id:
-    name: Doorbell (Protect camera id)
-    description: >-
-      Leave blank to use your doorbell automatically. Only needed if Protect has more than one doorbell; the
-      add-on's log lists the ids it found.
-  push_relay_url:
-    name: Push relay address
-    description: >-
-      The service that makes your phone ring like a call (it holds the Apple push key so your Home Assistant
-      doesn't). Leave the default unless you run your own relay.
+      In Protect: Settings › Control Plane › Integrations › Create API key (you need to be a Protect admin). The
+      add-on uses it to see rings, show the video and talk through the doorbell.
   push_relay_key:
     name: Household push key
     description: >-
-      Your household's key for the push relay, from whoever runs it. It can only ring phones set up with this
-      add-on, within a daily limit. Without it, rings are only written to the log.
-  advertise_host:
-    name: Home network address (optional)
+      Makes your phones ring like a call. Get it from whoever runs the push relay. Left blank, nothing rings: presses
+      are only written to the add-on's log.
+  doorbell_name:
+    name: Doorbell name
     description: >-
-      The address phones use to reach this add-on directly while they're on your home Wi-Fi. Leave blank to use
-      this Home Assistant's own LAN address. Away from home phones use Home Assistant's internet address instead
-      (Settings › System › Network, or Nabu Casa), so you rarely need this.
-  door_actions:
-    name: Door buttons (no longer used)
-    description: >-
-      Door buttons are managed on the Doorbell page (sidebar), where you pick from Home Assistant's locks, garage
-      doors and gates. Anything that was here is moved there automatically (once) and this setting is cleared.
+      What phones call this doorbell, e.g. "Front door" or "Lake house". Left blank, it uses your Home Assistant's
+      home name. Phones pick up a new name the next time they're set up.
   ha_ring_source:
-    name: Use Home Assistant's doorbell sensor (faster rings)
+    name: Faster rings from Home Assistant
     description: >-
-      On: rings also come from Home Assistant's UniFi Protect doorbell sensor, which usually fires about a second
-      before Protect's own events (each press still rings once). Off: Protect's events only.
-  phone_keys_only:
-    name: Only each phone's own setup
-    description: >-
-      On: video, talk, quick replies and rings need the phone's own setup (from its setup link), not just the
-      doorbell's shared access key, so Revoke on the Doorbell page cuts a phone off. Turn it on from the
-      Doorbell page, which shows first which phones are ready (a current app, set up with its own link); phones
-      that aren't lose video, talk and rings until they're set up again.
+      Also listen to Home Assistant's UniFi Protect doorbell sensor, which usually fires about a second sooner. Each
+      press still rings once. Leave on unless rings misbehave.
   ha_ring_entity:
     name: Doorbell sensor
     description: >-
-      The sensor used when the switch above is on (binary_sensor.…_doorbell). Filled in automatically with the one
-      found; clear it to look again, or pick another. The Doorbell page shows under "Ring sources" whether it's
-      working and how much sooner it rings.
-  doorbell_name:
-    name: Doorbell name (optional)
-    description: >-
-      What phones call this doorbell when they're set up from the Doorbell page (on the call screen and in the
-      doorbell menu), e.g. "Front door" or "Lake house". Leave blank to use Home Assistant's name for this home
-      (Settings › System › General). Phones set up earlier keep their name until set up again; anyone can rename it
-      on their own phone.
-  datadog_api_key:
-    name: Datadog API key (optional)
-    description: >-
-      Send this doorbell's rings, call timings and door actions to the Datadog account this key belongs to (Logs),
-      to see how fast rings and video are over time. Use your own key, or one the app's developer gave you so they
-      can help diagnose slow or missed rings. Leave blank to send nothing. No names or addresses are sent; events
-      are tagged with an anonymous doorbell id.
-  datadog_site:
-    name: Datadog site
-    description: Your Datadog region's site, e.g. datadoghq.com (US1), us5.datadoghq.com, datadoghq.eu.
+      Fills itself in with the doorbell sensor it finds (binary_sensor.…_doorbell). Clear it to search again. The
+      Doorbell page (sidebar) shows whether it's working.
   reply_seconds:
-    name: Quick reply time on the doorbell screen
+    name: Quick reply time (seconds)
     description: >-
-      Seconds a quick reply ("Be right there") stays on the doorbell's screen before your usual message comes back.
+      How long a quick reply such as "Be right there" stays on the doorbell's screen before your usual message comes
+      back. Left blank: 60.
+  access_key:
+    name: "Advanced: access key"
+    description: >-
+      The password phones use to reach this add-on. Leave blank: one is made for you and phones get it from the
+      Doorbell page. If you set your own, use 32 or more random letters, digits or ._~+-. Changing it disconnects every
+      phone until it's set up again.
+  doorbell_id:
+    name: "Advanced: which doorbell (Protect camera id)"
+    description: >-
+      Only needed if Protect has more than one doorbell. Left blank, the add-on uses your doorbell; if it finds
+      several, its log lists their ids.
+  advertise_host:
+    name: "Advanced: home network address"
+    description: >-
+      The address phones use for this Home Assistant on your home Wi-Fi. Left blank, it's worked out for you. (Away
+      from home, phones use Home Assistant's internet address or Nabu Casa.)
+  push_relay_url:
+    name: "Advanced: push relay address"
+    description: >-
+      The service that rings your phone (it holds the Apple push key, so your Home Assistant never does). Keep the
+      default unless you run your own relay. Left blank: the default.
+  phone_keys_only:
+    name: "Advanced: only each phone's own setup"
+    description: >-
+      On: video, talk, quick replies and rings need the phone's own setup, not just the shared access key, so
+      Revoke on the Doorbell page cuts a phone off. Turn it on from the Doorbell page, which first shows which phones
+      are ready; phones that aren't lose video, talk and rings until they're set up again.
+  datadog_api_key:
+    name: "Advanced: Datadog API key"
+    description: >-
+      Optional. Sends ring, call-speed and door events (no names or addresses) to this Datadog account, to spot slow
+      or missed rings. Left blank, nothing is sent.
+  datadog_site:
+    name: "Advanced: Datadog region"
+    description: >-
+      Only used with a Datadog key: your account's site, e.g. datadoghq.com (US1), us5.datadoghq.com or datadoghq.eu.
+      Left blank: datadoghq.com.
   relay_port:
-    name: Video port
-    description: Port for the video connection setup on your home network. Change only if 1984 is already in use.
+    name: "Advanced: video port"
+    description: Port for starting the video on your home network. Change it only if 1984 is already in use. Left blank, 1984.
   webrtc_port:
-    name: Video stream port (UDP/TCP)
+    name: "Advanced: video stream port"
     description: >-
-      Port the live video itself flows through. Change only if 8555 is already in use. Forwarding it on your router
-      is optional (video otherwise goes through Cloudflare's relay when you're away).
+      Port the live video flows through (UDP and TCP). Change it only if 8555 is already in use. Left blank, 8555.
   bridge_port:
-    name: App connection port
+    name: "Advanced: app port"
     description: >-
-      Port phones use for ring registration, quick replies and door buttons on your home network. Change only if
-      8765 is already in use.
+      Port phones use for rings, quick replies and door buttons on your home network. Change it only if 8765 is
+      already in use. Left blank, 8765.
+  door_actions:
+    name: "Retired: door buttons (now on the Doorbell page)"
+    description: >-
+      No longer used. Add and edit door buttons on the Doorbell page in the sidebar. Anything left here was moved
+      there automatically.
