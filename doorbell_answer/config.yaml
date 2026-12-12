@@ -1,7 +1,7 @@
 # Generated from the Doorbell Answer source by scripts/release/store-files.sh; edit it there, not here.
 name: Doorbell Answer
 # Raise with every add-on change, with a CHANGELOG.md entry: Home Assistant offers Update when it changes.
-version: "0.1.12"
+version: "0.1.13"
 image: "ghcr.io/kfiducia/{arch}-addon-doorbell-answer"   # prebuilt per arch; Home Assistant pulls <image>:<version>
 slug: doorbell_answer
 description: Answer your UniFi Protect doorbell fast from the Doorbell iPhone app (relay + ring bridge)
@@ -44,6 +44,7 @@ options:
   door_actions: []
   ha_ring_source: true
   ha_ring_entity: ""
+  phone_keys_only: false
   datadog_api_key: ""
   datadog_site: "datadoghq.com"
   reply_seconds: 60
@@ -64,6 +65,7 @@ schema:
       entity: match(^(lock|cover|switch|button)\.[a-z0-9_]+$)   # lock.front_door_lock, cover.garage_door
   ha_ring_source: bool?             # Home Assistant's doorbell sensor as a second, faster ring source (default on)
   ha_ring_entity: match(^(binary_sensor\.[a-z0-9_]+)?$)?   # blank = find it (then written here)
+  phone_keys_only: bool?            # video/talk/rings only with each phone's own setup (Revoke cuts it off)
   datadog_api_key: password?        # optional: send ring / call / door events to your Datadog Logs
   datadog_site: match(^(datadoghq\.com|us3\.datadoghq\.com|us5\.datadoghq\.com|datadoghq\.eu|ap1\.datadoghq\.com|ap2\.datadoghq\.com|ddog-gov\.com)$)?
   reply_seconds: int(5,600)
