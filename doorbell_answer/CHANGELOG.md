@@ -2,6 +2,14 @@
 
 Home Assistant shows this when an update is offered. Newest first; one entry per add-on version.
 
+## 0.1.14
+- Settings: the three you need first (UniFi console, Protect API key, household push key) at the top; everything
+  else is marked Advanced and has a working default.
+- The Doorbell page is redesigned: a one-screen dashboard on a computer, Status · Phones · Doors tabs on a phone,
+  and one Phones list with Ring, Remove and Revoke on each phone.
+- Every phone, including ones set up before door permissions existed, now shows who else is watching and who is
+  talking (needs app build 18).
+
 ## 0.1.13
 - Revoke on the Doorbell page also stops that phone's rings, and it can't sign up for rings again with that setup.
 - New "Each phone's own setup" switch (Doorbell page, off by default): when on, video, talk, quick replies and
