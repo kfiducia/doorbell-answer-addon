@@ -47,6 +47,13 @@ configuration:
     description: >-
       On: rings also come from Home Assistant's UniFi Protect doorbell sensor, which usually fires about a second
       before Protect's own events (each press still rings once). Off: Protect's events only.
+  phone_keys_only:
+    name: Only each phone's own setup
+    description: >-
+      On: video, talk, quick replies and rings need the phone's own setup (from its setup link), not just the
+      doorbell's shared access key, so Revoke on the Doorbell page cuts a phone off. Turn it on from the
+      Doorbell page, which shows first which phones are ready (a current app, set up with its own link); phones
+      that aren't lose video, talk and rings until they're set up again.
   ha_ring_entity:
     name: Doorbell sensor
     description: >-

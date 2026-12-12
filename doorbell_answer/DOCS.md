@@ -24,6 +24,7 @@ This add-on runs the two server pieces of Doorbell Answer on your Home Assistant
 | `door_actions` | **no longer used** (0.1.7+): door buttons are managed on the **Doorbell page** (sidebar), picked from Home Assistant's locks, garage doors and gates; anything that was here is moved there once. Every set-up phone gets all door buttons, sees their state and can **open** (Face ID on the phone) and **lock / close** (no Face ID). Closing a garage remotely relies on its safety sensors, as it does from Home Assistant. |
 | `ha_ring_source` | on (default): Home Assistant's UniFi Protect doorbell sensor is a second, usually faster ring source. |
 | `ha_ring_entity` | the sensor; left blank, the add-on finds it (when there's exactly one) and writes it here. The Doorbell page shows under **Ring sources** whether it's in use and how much sooner it rings. |
+| `phone_keys_only` | off (default): the shared access key still opens video and talk. On: video, talk, quick replies and rings need each phone's own setup too, so **Revoke** on the Doorbell page cuts a phone off (a call it already has open ends when it's hung up). Switch it on the Doorbell page (**Each phone's own setup**), which lists which phones are ready first; it restarts the add-on (about 10 seconds without rings). |
 
 The add-on installs a small **Doorbell Answer** integration into Home Assistant (`custom_components/doorbell_answer`) that forwards only the app's endpoints to the add-on. Restart Home Assistant once after the first install (the Doorbell page has a button). Note this means the add-on writes code that Home Assistant runs.
 
@@ -36,6 +37,8 @@ On Wi-Fi, the app asks this add-on's home address to prove (with a fresh challen
 ## Setting up a phone
 
 In the **Doorbell** app, the first screen finds your Home Assistant on the home network, or you type its address. Tap **Continue**, sign in to Home Assistant, and tap **Set up Doorbell on this iPhone** on the add-on's page. The relay, the bridge and the access key are filled in for you, and the app asks before saving. You can also open the add-on's sidebar page (**Doorbell**) in the Home Assistant app and tap the same button, or scan its QR code from another phone. The page is admin-only and only answers through Home Assistant.
+
+**Removing a phone:** **Revoke** under *Phones set up* removes its door buttons and stops its rings. With **Each phone's own setup** on, it also loses video, talk and quick replies; with it off, a revoked phone still has the shared access key, so it keeps video and talk.
 
 ## Reaching it from your phone
 

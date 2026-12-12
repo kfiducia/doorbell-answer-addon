@@ -2,6 +2,12 @@
 
 Home Assistant shows this when an update is offered. Newest first; one entry per add-on version.
 
+## 0.1.13
+- Revoke on the Doorbell page also stops that phone's rings, and it can't sign up for rings again with that setup.
+- New "Each phone's own setup" switch (Doorbell page, off by default): when on, video, talk, quick replies and
+  rings need each phone's own setup, so Revoke cuts a phone off. The page shows which phones are ready first
+  (needs app build 17). Restart Home Assistant once after this update (the integration gains a path).
+
 ## 0.1.12
 - First version published in the add-on store (0.1.11 was never published).
 
