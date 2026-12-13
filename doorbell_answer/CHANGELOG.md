@@ -2,6 +2,10 @@
 
 Home Assistant shows this when an update is offered. Newest first; one entry per add-on version.
 
+## 0.1.16
+- Talk is about 2 seconds faster: your voice reaches the doorbell speaker almost right away instead of lagging
+  ~2 s behind for the whole conversation.
+
 ## 0.1.15
 - **Set up a phone** is at the top of the Doorbell page on every screen size.
 - Setting up from the app (build 22) opens a one-button "Set up this iPhone" page that goes straight back to the
