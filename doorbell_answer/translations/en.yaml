@@ -36,6 +36,13 @@ configuration:
     description: >-
       How long a quick reply such as "Be right there" stays on the doorbell's screen before your usual message comes
       back. Left blank: 60.
+  talk_ready:
+    name: Keep the doorbell speaker ready
+    description: >-
+      Keep the doorbell speaker ready while the app's call is open, or a live view is open in the app (Talk starts
+      instantly; the UniFi Protect app's own Talk can't be used meanwhile, and is free again about 10 seconds after
+      you leave the app's call screen). Off: the speaker is connected only while someone talks in the app, so the
+      first words take a moment longer, and the Protect app's Talk works about 5 seconds after.
   access_key:
     name: "Advanced: access key"
     description: >-

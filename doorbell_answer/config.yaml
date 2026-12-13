@@ -1,7 +1,7 @@
 # Generated from the Doorbell Answer source by scripts/release/store-files.sh; edit it there, not here.
 name: Doorbell Answer
 # Raise with every add-on change, with a CHANGELOG.md entry: Home Assistant offers Update when it changes.
-version: "0.1.17"
+version: "0.1.18"
 image: "ghcr.io/kfiducia/{arch}-addon-doorbell-answer"   # prebuilt per arch; Home Assistant pulls <image>:<version>
 slug: doorbell_answer
 description: Answer your UniFi Protect doorbell fast from the Doorbell iPhone app (relay + ring bridge)
@@ -45,6 +45,7 @@ options:
   ha_ring_source: true
   ha_ring_entity: ""
   reply_seconds: 60
+  talk_ready: true
   access_key: ""
   doorbell_id: ""
   advertise_host: ""
@@ -66,6 +67,7 @@ schema:
   ha_ring_source: bool?             # Home Assistant's doorbell sensor as a second, faster ring source (default on)
   ha_ring_entity: match(^(binary_sensor\.[a-z0-9_]+)?$)?   # blank = find it (then written here)
   reply_seconds: int(5,600)?        # blank = 60
+  talk_ready: bool?                 # keep the speaker ready while the app's call is open (default on)
   # 3. Advanced: blank / default is right for almost everyone
   access_key: password?             # blank = generate one (phones get it from the setup page); else 32+ random chars
   doorbell_id: str?                 # blank = auto-detect (the one doorbell camera)
