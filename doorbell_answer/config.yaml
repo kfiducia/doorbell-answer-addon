@@ -1,7 +1,7 @@
 # Generated from the Doorbell Answer source by scripts/release/store-files.sh; edit it there, not here.
 name: Doorbell Answer
 # Raise with every add-on change, with a CHANGELOG.md entry: Home Assistant offers Update when it changes.
-version: "0.1.15"
+version: "0.1.16"
 image: "ghcr.io/kfiducia/{arch}-addon-doorbell-answer"   # prebuilt per arch; Home Assistant pulls <image>:<version>
 slug: doorbell_answer
 description: Answer your UniFi Protect doorbell fast from the Doorbell iPhone app (relay + ring bridge)
