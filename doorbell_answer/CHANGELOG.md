@@ -2,6 +2,11 @@
 
 Home Assistant shows this when an update is offered. Newest first; one entry per add-on version.
 
+## 0.1.15
+- **Set up a phone** is at the top of the Doorbell page on every screen size.
+- Setting up from the app (build 22) opens a one-button "Set up this iPhone" page that goes straight back to the
+  app.
+
 ## 0.1.14
 - Settings: the three you need first (UniFi console, Protect API key, household push key) at the top; everything
   else is marked Advanced and has a working default.
