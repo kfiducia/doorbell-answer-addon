@@ -2,6 +2,12 @@
 
 Home Assistant shows this when an update is offered. Newest first; one entry per add-on version.
 
+## 0.1.17
+- The app (build 26) can show this add-on's version, check the add-on store for a newer one, and install it:
+  Settings › your doorbell › Server. Any phone set up for this home can press Update; it's refused while the
+  doorbell is in use (a ring in the last 2 minutes, or another phone watching or talking).
+- Away from home, that needs Home Assistant restarted once (the Doorbell page shows when).
+
 ## 0.1.16
 - Talk is about 2 seconds faster: your voice reaches the doorbell speaker almost right away instead of lagging
   ~2 s behind for the whole conversation.
