@@ -2,6 +2,20 @@
 
 Home Assistant shows this when an update is offered. Newest first; one entry per add-on version.
 
+## 0.1.18
+- Talk starts instantly: once you answer in the app (or open the doorbell's live view), the add-on gets the
+  doorbell's speaker ready, so pressing Talk no longer waits for it to connect and wake up.
+- Everyone can talk at once: with the new app, every phone at the door is heard together (up to four), instead
+  of one at a time. Older apps still talk one at a time, as before.
+- While the Protect alarm is armed with the doorbell in it, Protect doesn't allow talking to the door: the app
+  now says so ("Talk is off while the Protect alarm is armed") instead of failing silently.
+- While the speaker is held ready for the app (a call answered, or a live view open, in this app), Talk in the
+  UniFi Protect app can't be used; it's free again about 10 seconds after you leave the app's call screen. A ring
+  alone doesn't hold it. If the Protect app is using Talk, this app says so and tries again when you press Talk.
+- New setting **Keep the doorbell speaker ready** (on by default). Turn it off if you also talk from the UniFi
+  Protect app: then the speaker is connected only while someone talks in this app (the first words take a moment
+  longer).
+
 ## 0.1.17
 - The app (build 26) can show this add-on's version, check the add-on store for a newer one, and install it:
   Settings › your doorbell › Server. Any phone set up for this home can press Update; it's refused while the
